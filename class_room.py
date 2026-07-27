@@ -68,12 +68,28 @@ for empty group print None
 zugi None
 e-zugi None
 
-4 8 12 0 
+ 8 12 4 0 
 zugi 12
 e-zugi None
 
 4 8 -5 -7 30
 zugi 30
 e-zugi -5
- 
-'''
+ '''
+
+max_even = None  # Zugi
+max_odd = None  # e-Zugi
+
+while True:
+    num = int(input('number [0 to exit]?'))
+    if num == 0:
+        break
+    if num % 2 == 0:
+        if max_even is None or num > max_even:
+            max_even = num
+    if num % 2 == 1:
+        if max_odd is None or num > max_odd:
+            max_odd = num
+
+print(f'max even: {max_even}')
+print(f'max odd: {max_odd}')
